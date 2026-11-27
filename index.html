@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alat — Adiputra</title>
+  <meta name="description" content="Kumpulan perangkat lunak dan alat bantu produktivitas buatan Adiputra." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-soft: #f2f4f0;
+      --border: #e5e4dc;
+      --text: #1f2a24;
+      --muted: #5c6860;
+      --accent: #2e6b47;
+      --accent-hover: #235437;
+      --accent-soft: #e9f2ec;
+      --warn-bg: #fbf6eb;
+      --warn-border: #eadbc0;
+      --warn-text: #745520;
+      --danger: #b83227;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(31, 42, 36, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 44px 20px 32px;
+      flex: 1;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 34px;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.2px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    header h1 {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    header p {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    /* Daftar Kartu Aplikasi */
+    .app-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .app-card:hover {
+      border-color: #cfd5cb;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .app-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .app-name {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .version-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .soon-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .app-desc {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 16px;
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-info {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .meta-info span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn-download:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-download:active {
+      transform: scale(0.98);
+    }
+
+    .btn-download:disabled {
+      background: #d5dad3;
+      color: #6b746e;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Catatan Kecil */
+    details.note-box {
+      margin-top: 14px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--warn-text);
+    }
+
+    details.note-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.note-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.note-box summary::after {
+      content: "+";
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    details.note-box[open] summary::after {
+      content: "−";
+    }
+
+    details.note-box ul {
+      margin-top: 8px;
+      padding-left: 18px;
+      line-height: 1.55;
+    }
+
+    details.note-box li + li {
+      margin-top: 4px;
+    }
+
+    /* Footer Kredit */
+    footer {
+      text-align: center;
+      padding: 24px 20px 36px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    footer strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Modal Password */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 32, 27, 0.48);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 410px;
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+      animation: fadeUp 0.18s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .modal-header h2 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .btn-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: var(--muted);
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 6px;
+    }
+
+    .modal-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 11px 44px 11px 13px;
+      border: 1px solid #cfd5cb;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input-group input:focus {
+      border-color: var(--accent);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .error-msg {
+      font-size: 12.5px;
+      color: var(--danger);
+      min-height: 18px;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn-full {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .btn-wa:hover {
+      background: #e7ece5;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="badge-top">
+        <span class="dot"></span>
+        alat.adiputra.org
+      </div>
+      <h1>Kumpulan Alat &amp; Utilitas</h1>
+      <p>
+        Perangkat lunak ringan untuk mempermudah pekerjaan harian dan pengolahan dokumen.
+        Akses unduhan dibatasi dengan password untuk menjaga penggunaan tetap terkendali.
+      </p>
+    </header>
+
+    <section id="appList" class="app-list"></section>
+  </main>
+
+  <footer>
+    Seluruh perangkat lunak di halaman ini dibuat oleh <strong>Adiputra</strong> &middot;
+    <span>alat.adiputra.org</span>
+  </footer>
+
+  <!-- Popup Password -->
+  <div id="passwordModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle">Akses Unduhan</h2>
+        <button class="btn-close" id="closeModal" aria-label="Tutup">&times;</button>
+      </div>
+      <p class="modal-sub" id="modalSubtitle">Masukkan password izin untuk mengunduh file ini.</p>
+
+      <div class="input-group">
+        <input type="password" id="passwordInput" placeholder="Ketik password akses..." autocomplete="off" />
+        <button type="button" class="toggle-pass" id="togglePass">Lihat</button>
+      </div>
+      <div class="error-msg" id="errorMsg"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-download btn-full" id="confirmDownload">
+          Buka &amp; Unduh File
+        </button>
+        <a href="#" target="_blank" rel="noopener" class="btn-wa" id="waRequestBtn">
+          Minta Izin / Password ke Adiputra
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI UTAMA (Cukup ubah bagian ini saja saat update!)
+    // =========================================================================
+    const PASSWORD_UNDUH = "GantiPasswordAnda2026"; // <-- Ganti dengan password pilihan Anda
+    const NOMOR_WA = "628XXXXXXXXXX";               // <-- Ganti nomor WA Anda (pakai 62 di depan, tanpa + atau 0)
+
+    const DAFTAR_ALAT = [
+      {
+        nama: "AlatAutoSoal",
+        versi: "v3.0",
+        status: "tersedia",
+        deskripsi:
+          "Alat desktop serbaguna untuk merekam soal otomatis ke PDF, menambal halaman terpotong, menghapus watermark sekaligus OCR Windows, serta mendeteksi soal kembar 100% dan soal jebakan.",
+        fitur: [
+          "Auto Screenshot & Tambal Halaman",
+          "Hapus Watermark + OCR Windows Offline",
+          "Deteksi Kembar 100% (Abaikan Tanda Baca)",
+          "Tandai Soal Jebakan ke Laporan Word"
+        ],
+        sistem: "Windows 10 / 11 (64-bit)",
+        ukuran: "~54 MB (.zip)",
+        // Tempel link direct download dari GitHub Releases di bawah ini:
+        linkDownload: "https://github.com/adi-ilkom/alat-adiputra/releases/download/v3.0/AlatAutoSoal_v3.0.zip",
+        catatan: [
+          "File dikunci dalam arsip (.zip) — gunakan password yang sama saat mengekstrak memakai 7-Zip atau WinRAR.",
+          "Taruh file AlatAutoSoal.exe di dalam satu folder khusus agar folder Data_Matkul tersusun rapi.",
+          "Jika muncul layar biru Windows SmartScreen saat pertama dibuka, klik <strong>More info</strong> lalu pilih <strong>Run anyway</strong>.",
+          "Khusus fitur OCR Tab 2, pastikan Windows memiliki paket bahasa English (United States)."
+        ]
+      },
+      {
+        nama: "Pencari & Perangkum Modul PDF",
+        versi: "Segera Hadir",
+        status: "segera",
+        deskripsi:
+          "Alat pencari kata kunci cepat lintas modul PDF lengkap dengan lompat halaman otomatis, sorotan stabilo, dan ringkasan materi.",
+        fitur: [
+          "Cari Kata di Banyak Modul Sekaligus",
+          "Pratinjau Halaman & Sorot Kuning",
+          "Ringkasan Poin Inti Materi"
+        ],
+        sistem: "Windows 10 / 11 (64-bit)",
+        ukuran: "Dalam Pengembangan",
+        linkDownload: "",
+        catatan: []
+      }
+    ];
+    // =========================================================================
+
+    const appListEl = document.getElementById("appList");
+    const modal = document.getElementById("passwordModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const passwordInput = document.getElementById("passwordInput");
+    const togglePass = document.getElementById("togglePass");
+    const errorMsg = document.getElementById("errorMsg");
+    const confirmBtn = document.getElementById("confirmDownload");
+    const waBtn = document.getElementById("waRequestBtn");
+    const closeModalBtn = document.getElementById("closeModal");
+
+    let selectedApp = null;
+
+    function renderApps() {
+      appListEl.innerHTML = "";
+      DAFTAR_ALAT.forEach((app, idx) => {
+        const isReady = app.status === "tersedia";
+        const card = document.createElement("article");
+        card.className = "app-card";
+
+        const fiturHtml = app.fitur.length
+          ? `<ul class="feature-list">${app.fitur.map((f) => `<li>${f}</li>`).join("")}</ul>`
+          : "";
+
+        const catatanHtml = app.catatan.length
+          ? `
+            <details class="note-box">
+              <summary>Catatan kecil sebelum digunakan</summary>
+              <ul>${app.catatan.map((c) => `<li>${c}</li>`).join("")}</ul>
+            </details>
+          `
+          : "";
+
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="app-title-wrap">
+              <h2 class="app-name">${app.nama}</h2>
+              <span class="${isReady ? "version-tag" : "soon-tag"}">${app.versi}</span>
+            </div>
+          </div>
+          <p class="app-desc">${app.deskripsi}</p>
+          ${fiturHtml}
+          <div class="card-footer">
+            <div class="meta-info">
+              <span>💻 ${app.sistem}</span>
+              <span>📦 ${app.ukuran}</span>
+            </div>
+            <button
+              type="button"
+              class="btn-download"
+              data-index="${idx}"
+              ${isReady ? "" : "disabled"}
+            >
+              ${isReady ? "🔒 Unduh Aplikasi" : "Segera Hadir"}
+            </button>
+          </div>
+          ${catatanHtml}
+        `;
+
+        appListEl.appendChild(card);
+      });
+
+      document.querySelectorAll(".btn-download[data-index]").forEach((btn) => {
+        if (!btn.disabled) {
+          btn.addEventListener("click", () => {
+            openModal(DAFTAR_ALAT[Number(btn.dataset.index)]);
+          });
+        }
+      });
+    }
+
+    function openModal(app) {
+      selectedApp = app;
+      modalTitle.textContent = `Unduh ${app.nama} (${app.versi})`;
+      modalSubtitle.textContent =
+        "Masukkan password akses untuk mulai mengunduh. Belum punya password? Silakan minta izin terlebih dahulu.";
+      passwordInput.value = "";
+      passwordInput.type = "password";
+      togglePass.textContent = "Lihat";
+      errorMsg.textContent = "";
+
+      const pesanWa = encodeURIComponent(
+        `Halo Mas Adiputra, saya izin minta password untuk mengunduh ${app.nama} (${app.versi}) di alat.adiputra.org.`
+      );
+      waBtn.href = `https://wa.me/${NOMOR_WA}?text=${pesanWa}`;
+
+      modal.classList.add("open");
+      setTimeout(() => passwordInput.focus(), 60);
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      selectedApp = null;
+    }
+
+    function verifyAndDownload() {
+      if (!selectedApp) return;
+      if (passwordInput.value.trim() === PASSWORD_UNDUH) {
+        errorMsg.textContent = "";
+        const link = document.createElement("a");
+        link.href = selectedApp.linkDownload;
+        link.download = "";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        closeModal();
+      } else {
+        errorMsg.textContent = "Password tidak cocok. Silakan cek kembali atau minta izin ke Adiputra.";
+        passwordInput.focus();
+        passwordInput.select();
+      }
+    }
+
+    togglePass.addEventListener("click", () => {
+      const hidden = passwordInput.type === "password";
+      passwordInput.type = hidden ? "text" : "password";
+      togglePass.textContent = hidden ? "Sembunyi" : "Lihat";
+      passwordInput.focus();
+    });
+
+    confirmBtn.addEventListener("click", verifyAndDownload);
+    passwordInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyAndDownload();
+    });
+    closeModalBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+
+    renderApps();
+  </script>
+</body>
+</html>
